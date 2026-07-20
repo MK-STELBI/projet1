@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin.strative Log</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0b1120 0%, #1e293b 50%, #0f172a 100%);
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Cercles décoratifs */
+        body::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.1) 0%, transparent 70%);
+            top: -150px;
+            right: -150px;
+            border-radius: 50%;
+            animation: float 8s infinite alternate;
+        }
+        body::after {
+            content: '';
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            border-radius: 50%;
+            animation: float 10s infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 30px) scale(1.1); }
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 50px 40px;
+            max-width: 750px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+            z-index: 10;
+            position: relative;
+        }
+
+        /* ===== LOGO ===== */
+        .logo {
+            font-size: 44px;
+            font-weight: 800;
+            color: #38bdf8;
+            margin-bottom: 8px;
+        }
+        .logo span {
+            color: white;
+            font-weight: 300;
+        }
+        .logo i {
+            margin-right: 12px;
+            color: #60a5fa;
+        }
+
+        .slogan {
+            color: #94a3b8;
+            font-size: 18px;
+            margin-bottom: 30px;
+            letter-spacing: 1px;
+        }
+
+        /* ===== DESCRIPTION ===== */
+        .description {
+            color: #cbd5e1;
+            font-size: 16px;
+            line-height: 1.8;
+            margin-bottom: 35px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 20px 25px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .description i {
+            color: #38bdf8;
+            margin: 0 5px;
+        }
+
+        .admin-info {
+            color: #94a3b8;
+            font-size: 14px;
+            margin-top: 10px;
+            display: block;
+        }
+        .admin-info strong {
+            color: white;
+        }
+        .admin-info i {
+            color: #38bdf8;
+            margin: 0 5px;
+        }
+
+        /* ===== BOUTON ===== */
+        .btn {
+            display: inline-block;
+            padding: 16px 50px;
+            background: linear-gradient(90deg, #2563eb, #3b82f6);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: 0.3s;
+            box-shadow: 0 8px 30px rgba(37, 99, 235, 0.4);
+            border: none;
+            cursor: pointer;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(37, 99, 235, 0.6);
+        }
+        .btn i {
+            margin-right: 10px;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            margin-top: 35px;
+            color: #475569;
+            font-size: 13px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 20px;
+        }
+        .footer i {
+            color: #38bdf8;
+            margin: 0 5px;
+        }
+
+        /* ===== MÉTÉO  ===== */
+        .weather {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: #94a3b8;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .weather i {
+            color: #f59e0b;
+            font-size: 18px;
+        }
+
+        /* ===== RECHERCHE  ===== */
+        .search-bar {
+            position: absolute;
+            bottom: 20px;
+            right: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 30px;
+            padding: 8px 18px;
+            color: #64748b;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .search-bar i {
+            color: #38bdf8;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+            .logo {
+                font-size: 30px;
+            }
+            .slogan {
+                font-size: 15px;
+            }
+            .btn {
+                padding: 14px 35px;
+                font-size: 16px;
+            }
+            .weather {
+                top: 10px;
+                right: 15px;
+                font-size: 12px;
+                padding: 5px 12px;
+            }
+            .search-bar {
+                display: none;
+            }
+            .description {
+                font-size: 14px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== MÉTÉO ===== -->
+    <div class="weather">
+        <i class="fas fa-sun"></i> 30°C Ensoleillé
+    </div>
+
+    <!-- ===== RECHERCHE ===== -->
+    <div class="search-bar">
+        <i class="fas fa-search"></i> Taper ici pour rechercher
+    </div>
+
+    <div class="container">
+
+        <!-- ===== LOGO ===== -->
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i> Admin.<span>strative</span> Log
+        </div>
+        <div class="slogan"> Plateforme de gestion universitaire</div>
+
+        <!-- ===== DESCRIPTION ===== -->
+        <div class="description">
+            <i class="fas fa-users"></i> Gérez les inscriptions étudiants · 
+            <i class="fas fa-book-open"></i> Consultez la bibliothèque · 
+            <i class="fas fa-folder-open"></i> Suivez les dossiers
+            <br>
+            <span class="admin-info">
+                <i class="fas fa-user-tie"></i> Administré par <strong>Stella Sidia</strong> 
+                · <i class="fas fa-phone"></i> 0996912308
+            </span>
+        </div>
+
+        <!-- ===== BOUTON VERS LA CONNEXION ===== -->
+        <a href="login.html" class="btn">
+            <i class="fas fa-sign-in-alt"></i> Accéder à l'espace admin
+        </a>
+
+        <!-- ===== FOOTER ===== -->
+        <div class="footer">
+            <i class="fas fa-copyright"></i> 2026 Admin.strative Log — Sécurisé
+        </div>
+
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil · Admin.strative Log</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar {
+            width: 270px;
+            background: #0f172a;
+            color: white;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+        }
+        .sidebar .logo {
+            font-size: 22px;
+            font-weight: 700;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 25px;
+            color: #38bdf8;
+        }
+        .sidebar .logo span {
+            color: white;
+            font-weight: 300;
+        }
+        .sidebar .menu-item {
+            padding: 14px 18px;
+            margin: 5px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .sidebar .menu-item i {
+            width: 22px;
+            font-size: 18px;
+        }
+        .sidebar .menu-item:hover {
+            background: #1e293b;
+            color: white;
+        }
+        .sidebar .menu-item.active {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+        .sidebar .footer-sidebar {
+            margin-top: auto;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .sidebar .footer-sidebar strong {
+            color: #94a3b8;
+        }
+
+        /* ===== MAIN ===== */
+        .main-content {
+            margin-left: 270px;
+            flex: 1;
+            padding: 30px 35px;
+            overflow-y: auto;
+            height: 100vh;
+            width: calc(100% - 270px);
+        }
+
+        /* ===== HEADER ===== */
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .top-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .top-header .contact-info {
+            color: #475569;
+            font-size: 14px;
+            background: #f1f5f9;
+            padding: 8px 18px;
+            border-radius: 30px;
+        }
+        .top-header .contact-info i {
+            margin: 0 5px;
+            color: #2563eb;
+        }
+
+        /* ===== STATS CARDS (MODERNISÉ) ===== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            margin-bottom: 35px;
+        }
+        .stat-card {
+            background: white;
+            padding: 22px 25px;
+            border-radius: 20px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: transform 0.2s;
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        .stat-card .left h3 {
+            font-size: 14px;
+            color: #64748b;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .stat-card .left .number {
+            font-size: 34px;
+            font-weight: 700;
+            color: #0f172a;
+            margin-top: 4px;
+        }
+        .stat-card .icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+        }
+        .bg-blue {
+            background: linear-gradient(135deg, #2563eb, #3b82f6);
+        }
+        .bg-cyan {
+            background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+        }
+        .bg-violet {
+            background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+        }
+        .bg-green {
+            background: linear-gradient(135deg, #22c55e, #4ade80);
+        }
+
+        /* ===== QUICK ACTIONS ===== */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .quick-card {
+            background: white;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: 1px solid #f1f5f9;
+            cursor: pointer;
+            transition: 0.2s;
+            text-decoration: none;
+            color: #0f172a;
+        }
+        .quick-card:hover {
+            border-color: #2563eb;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+        }
+        .quick-card i {
+            font-size: 30px;
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+        .quick-card h4 {
+            font-size: 15px;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 15px 8px;
+            }
+            .sidebar .logo {
+                font-size: 14px;
+                text-align: center;
+            }
+            .sidebar .logo span {
+                display: none;
+            }
+            .sidebar .menu-item span {
+                display: none;
+            }
+            .sidebar .menu-item i {
+                font-size: 22px;
+                margin: 0 auto;
+            }
+            .sidebar .footer-sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 80px;
+                width: calc(100% - 80px);
+                padding: 15px;
+            }
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap" style="color:#38bdf8;"></i>
+            Admin.<span>strative</span> Log
+        </div>
+        <a href="acceuil.html" class="menu-item active">
+            <i class="fas fa-home"></i> <span>Accueil</span>
+        </a>
+        <a href="bibliotheque.html" class="menu-item">
+            <i class="fas fa-book"></i> <span>Bibliothèque</span>
+        </a>
+        <a href="gestion.html" class="menu-item">
+            <i class="fas fa-user-plus"></i> <span>Gestion étudiants</span>
+        </a>
+        <a href="presentation.html" class="menu-item" style="margin-top:10px; color:#f87171;">
+            <i class="fas fa-sign-out-alt"></i> <span>Déconnexion</span>
+        </a>
+        <div class="footer-sidebar">
+            <strong>Stella Sidia</strong><br>
+            <i class="fas fa-phone"></i> 0996912308<br>
+            <i class="fas fa-envelope"></i> Itsstelbi@gmail.com
+        </div>
+    </div>
+
+    <!-- ===== MAIN ===== -->
+    <div class="main-content">
+
+        <div class="top-header">
+            <h1><i class="fas fa-chart-pie" style="color:#2563eb;"></i> Tableau de bord</h1>
+            <div class="contact-info">
+                <i class="fas fa-user-circle"></i> Stella Sidia
+                <i class="fas fa-phone" style="margin-left:12px;"></i> 0996912308
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="left">
+                    <h3>Total Étudiants</h3>
+                    <div class="number" id="totalStudents">0</div>
+                </div>
+                <div class="icon bg-blue"><i class="fas fa-users"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="left">
+                    <h3>Filières</h3>
+                    <div class="number">4</div>
+                </div>
+                <div class="icon bg-cyan"><i class="fas fa-layer-group"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="left">
+                    <h3>Années actives</h3>
+                    <div class="number">L1 · L2</div>
+                </div>
+                <div class="icon bg-violet"><i class="fas fa-calendar-alt"></i></div>
+            </div>
+            <div class="stat-card">
+                <div class="left">
+                    <h3>Statut</h3>
+                    <div class="number" style="font-size:20px;">✅ Opérationnel</div>
+                </div>
+                <div class="icon bg-green"><i class="fas fa-check-circle"></i></div>
+            </div>
+        </div>
+
+        <!-- ACTIONS RAPIDES -->
+        <div style="background:white; padding:25px; border-radius:20px; box-shadow:0 2px 8px rgba(0,0,0,0.04);">
+            <h2 style="font-size:18px; color:#0f172a; margin-bottom:18px;">
+                <i class="fas fa-bolt" style="color:#f59e0b;"></i> Actions rapides
+            </h2>
+            <div class="quick-actions">
+                <a href="gestion.html" class="quick-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h4>➕ Inscrire un étudiant</h4>
+                </a>
+                <a href="bibliotheque.html" class="quick-card">
+                    <i class="fas fa-book-open"></i>
+                    <h4> Voir la bibliothèque</h4>
+                </a>
+                <a href="gestion.html" class="quick-card">
+                    <i class="fas fa-list-ul"></i>
+                    <h4> Gérer les dossiers</h4>
+                </a>
+            </div>
+        </div>
+
+        <div style="margin-top:30px; text-align:center; color:#94a3b8; font-size:13px; border-top:1px solid #e2e8f0; padding-top:20px;">
+            <i class="fas fa-copyright"></i> 2026 Admin.strative Log — Développé avec ❤️ par Stella Sidia
+        </div>
+    </div>
+
+    <script>
+        // Charger le nombre d'étudiants depuis le localStorage (partagé avec gestion.html)
+        function miseAJourCompteur() {
+            const data = JSON.parse(localStorage.getItem('adminstrative_etudiants')) || [];
+            document.getElementById('totalStudents').textContent = data.length;
+        }
+        miseAJourCompteur();
+
+        // Écouter les changements dans le localStorage (si on modifie depuis gestion.html)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'adminstrative_etudiants') {
+                miseAJourCompteur();
+            }
+        });
+    </script>
+
+</body>
+</html>

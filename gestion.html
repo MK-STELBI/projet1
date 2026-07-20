@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion · Admin.strative Log</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: #f4f7fc;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 270px;
+            background: #0f172a;
+            color: white;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 100;
+            box-shadow: 4px 0 15px rgba(0, 0, 0, 0.1);
+        }
+        .sidebar .logo {
+            font-size: 22px;
+            font-weight: 700;
+            padding-bottom: 30px;
+            border-bottom: 1px solid #334155;
+            margin-bottom: 25px;
+            color: #38bdf8;
+        }
+        .sidebar .logo span {
+            color: white;
+            font-weight: 300;
+        }
+        .sidebar .menu-item {
+            padding: 14px 18px;
+            margin: 5px 0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: #cbd5e1;
+            text-decoration: none;
+        }
+        .sidebar .menu-item i {
+            width: 22px;
+            font-size: 18px;
+        }
+        .sidebar .menu-item:hover {
+            background: #1e293b;
+            color: white;
+        }
+        .sidebar .menu-item.active {
+            background: #2563eb;
+            color: white;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+        }
+        .sidebar .footer-sidebar {
+            margin-top: auto;
+            font-size: 13px;
+            color: #64748b;
+            border-top: 1px solid #334155;
+            padding-top: 20px;
+            text-align: center;
+            line-height: 1.6;
+        }
+        .sidebar .footer-sidebar strong {
+            color: #94a3b8;
+        }
+
+        .main-content {
+            margin-left: 270px;
+            flex: 1;
+            padding: 30px 35px;
+            overflow-y: auto;
+            height: 100vh;
+            width: calc(100% - 270px);
+        }
+
+        .top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
+        .top-header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+        .top-header .contact-info {
+            color: #475569;
+            font-size: 14px;
+            background: #f1f5f9;
+            padding: 8px 18px;
+            border-radius: 30px;
+        }
+        .top-header .contact-info i {
+            margin: 0 5px;
+            color: #2563eb;
+        }
+
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+            margin-bottom: 25px;
+        }
+        .card h2 {
+            font-size: 20px;
+            margin-bottom: 20px;
+            color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: flex-end;
+        }
+        .form-group .field {
+            flex: 1;
+            min-width: 150px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #475569;
+            margin-bottom: 5px;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            transition: 0.2s;
+            background: #f8fafc;
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563eb;
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+            background: #e2e8f0;
+            color: #1e293b;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.3);
+        }
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+        .btn-info {
+            background: #0ea5e9;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #0284c7;
+        }
+        .btn-sm {
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        th {
+            text-align: left;
+            padding: 12px 10px;
+            background: #f1f5f9;
+            color: #475569;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+        tr:hover {
+            background: #f8fafc;
+        }
+
+        .badge {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+        .modal.show {
+            display: flex;
+        }
+        .modal-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        .modal-content .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #94a3b8;
+            transition: 0.2s;
+        }
+        .modal-content .close:hover {
+            color: #0f172a;
+        }
+        .modal-content h2 {
+            margin-bottom: 15px;
+            color: #0f172a;
+        }
+        .modal-content p {
+            margin: 8px 0;
+            color: #334155;
+        }
+        .modal-content .info-label {
+            font-weight: 600;
+            color: #64748b;
+            width: 100px;
+            display: inline-block;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 80px;
+                padding: 15px 8px;
+            }
+            .sidebar .logo {
+                font-size: 14px;
+                text-align: center;
+            }
+            .sidebar .logo span {
+                display: none;
+            }
+            .sidebar .menu-item span {
+                display: none;
+            }
+            .sidebar .menu-item i {
+                font-size: 22px;
+                margin: 0 auto;
+            }
+            .sidebar .footer-sidebar {
+                display: none;
+            }
+            .main-content {
+                margin-left: 80px;
+                width: calc(100% - 80px);
+                padding: 15px;
+            }
+            .top-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            .form-group .field {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="logo">
+            <i class="fas fa-graduation-cap" style="color:#38bdf8;"></i>
+            Admin.<span>strative</span> Log
+        </div>
+        <a href="acceuil.html" class="menu-item">
+            <i class="fas fa-home"></i> <span>Accueil</span>
+        </a>
+        <a href="bibliotheque.html" class="menu-item">
+            <i class="fas fa-book"></i> <span>Bibliothèque</span>
+        </a>
+        <a href="gestion.html" class="menu-item active">
+            <i class="fas fa-user-plus"></i> <span>Gestion étudiants</span>
+        </a>
+        <a href="presentation.html" class="menu-item" style="margin-top:10px; color:#f87171;">
+            <i class="fas fa-sign-out-alt"></i> <span>Déconnexion</span>
+        </a>
+        <div class="footer-sidebar">
+            <strong>Stella Sidia</strong><br>
+            <i class="fas fa-phone"></i> 0996912308<br>
+            <i class="fas fa-envelope"></i> Itsstelbi@gmail.com
+        </div>
+    </div>
+
+    <div class="main-content">
+
+        <div class="top-header">
+            <h1><i class="fas fa-user-graduate" style="color:#22c55e;"></i> Gestion des inscriptions</h1>
+            <div class="contact-info">
+                <i class="fas fa-user-circle"></i> Stella Sidia
+                <i class="fas fa-phone" style="margin-left:12px;"></i> 0996912308
+            </div>
+        </div>
+
+        <!-- Formulaire d'ajout -->
+        <div class="card">
+            <h2><i class="fas fa-pen-alt" style="color:#22c55e;"></i> Inscrire un étudiant</h2>
+            <div class="form-group" id="addForm">
+                <div class="field">
+                    <label>Nom</label>
+                    <input type="text" id="nom" placeholder="Ex: SIDIA" required>
+                </div>
+                <div class="field">
+                    <label>Prénom</label>
+                    <input type="text" id="prenom" placeholder="Ex: Stella" required>
+                </div>
+                <div class="field">
+                    <label>Filière</label>
+                    <select id="filiere">
+                        <option value="Droit">Droit</option>
+                        <option value="FASE">FASE</option>
+                        <option value="FASI">FASI</option>
+                        <option value="Théologie">Théologie</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Année</label>
+                    <select id="annee">
+                        <option value="L1">L1</option>
+                        <option value="L2">L2</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Note (/20)</label>
+                    <input type="number" id="note" placeholder="Ex: 14" min="0" max="20" step="0.5">
+                </div>
+                <div class="field" style="min-width:120px;">
+                    <button class="btn btn-primary" onclick="ajouterEtudiant()">
+                        <i class="fas fa-plus"></i> Ajouter
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Liste -->
+        <div class="card">
+            <h2><i class="fas fa-list"></i> Liste des étudiants</h2>
+            <div class="table-responsive">
+                <table>
+                    <thead><tr><th>Nom</th><th>Prénom</th><th>Filière</th><th>Année</th><th>Note</th><th>Dossier</th><th>Supprimer</th></tr></thead>
+                    <tbody id="gestionTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div style="text-align:center; color:#94a3b8; font-size:13px; border-top:1px solid #e2e8f0; padding-top:20px;">
+            <i class="fas fa-copyright"></i> 2026 Admin.strative Log — Stella Sidia (0996912308)
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div id="modalDossier" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="fermerModal()">&times;</span>
+            <h2><i class="fas fa-id-card" style="color:#2563eb;"></i> Dossier complet</h2>
+            <div id="modalBody">
+                <p><span class="info-label">Nom :</span> <span id="mNom"></span></p>
+                <p><span class="info-label">Prénom :</span> <span id="mPrenom"></span></p>
+                <p><span class="info-label">Filière :</span> <span id="mFiliere"></span></p>
+                <p><span class="info-label">Année :</span> <span id="mAnnee"></span></p>
+                <p><span class="info-label">Note :</span> <span id="mNote"></span></p>
+                <p><span class="info-label">ID :</span> <span id="mId" style="font-size:12px; color:#94a3b8;"></span></p>
+                <hr style="margin:15px 0;">
+                <p style="color:#475569; font-style:italic;">Consulté par : Stella Sidia</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== BASE DE DONNÉES (LOCAL STORAGE) =====
+        let etudiants = JSON.parse(localStorage.getItem('adminstrative_etudiants')) || [];
+
+        if (etudiants.length === 0) {
+            etudiants = [
+                { id: 1, nom: 'DIALLO', prenom: 'Fatou', filiere: 'Droit', annee: 'L1', note: 15 },
+                { id: 2, nom: 'KONATE', prenom: 'Mamadou', filiere: 'FASE', annee: 'L2', note: 12.5 },
+                { id: 3, nom: 'SIDIA', prenom: 'Stella', filiere: 'FASI', annee: 'L1', note: 18 },
+                { id: 4, nom: 'TOURE', prenom: 'Aminata', filiere: 'Théologie', annee: 'L2', note: 14 }
+            ];
+            sauvegarder();
+        }
+
+        function sauvegarder() {
+            localStorage.setItem('adminstrative_etudiants', JSON.stringify(etudiants));
+            // Informer les autres onglets (accueil) du changement
+            window.dispatchEvent(new Event('storage'));
+        }
+
+        function genererId() {
+            return etudiants.length > 0 ? Math.max(...etudiants.map(e => e.id)) + 1 : 1;
+        }
+
+        function afficherTableau() {
+            const tbody = document.getElementById('gestionTableBody');
+            tbody.innerHTML = '';
+            if (etudiants.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:25px; color:#94a3b8;">Aucun étudiant inscrit.</td></tr>`;
+                return;
+            }
+            etudiants.forEach(e => {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                            <td><strong>${e.nom}</strong></td>
+                            <td>${e.prenom}</td>
+                            <td><span class="badge">${e.filiere}</span></td>
+                            <td>${e.annee}</td>
+                            <td>${e.note !== undefined && e.note !== null ? e.note + '/20' : 'N/A'}</td>
+                            <td><button class="btn btn-info btn-sm" onclick="voirDossier(${e.id})"><i class="fas fa-eye"></i> Voir</button></td>
+                            <td><button class="btn btn-danger btn-sm" onclick="supprimerEtudiant(${e.id})"><i class="fas fa-trash"></i></button></td>
+                        `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ===== AJOUTER =====
+        function ajouterEtudiant() {
+            const nom = document.getElementById('nom').value.trim();
+            const prenom = document.getElementById('prenom').value.trim();
+            const filiere = document.getElementById('filiere').value;
+            const annee = document.getElementById('annee').value;
+            const note = parseFloat(document.getElementById('note').value);
+
+            if (nom === '' || prenom === '') {
+                alert('⚠️ Veuillez remplir le Nom et le Prénom !');
+                return;
+            }
+
+            const nouvelEtudiant = {
+                id: genererId(),
+                nom: nom.toUpperCase(),
+                prenom: prenom.charAt(0).toUpperCase() + prenom.slice(1),
+                filiere: filiere,
+                annee: annee,
+                note: isNaN(note) ? null : note
+            };
+
+            etudiants.push(nouvelEtudiant);
+            sauvegarder();
+            afficherTableau();
+
+            document.getElementById('nom').value = '';
+            document.getElementById('prenom').value = '';
+            document.getElementById('note').value = '';
+            alert('✅ Étudiant ajouté avec succès !');
+        }
+
+        // ===== SUPPRIMER =====
+        function supprimerEtudiant(id) {
+            if (confirm('⚠️ Voulez-vous vraiment supprimer cet étudiant ?')) {
+                etudiants = etudiants.filter(e => e.id !== id);
+                sauvegarder();
+                afficherTableau();
+            }
+        }
+
+        // ===== VOIR DOSSIER (MODAL) =====
+        function voirDossier(id) {
+            const e = etudiants.find(et => et.id === id);
+            if (!e) return;
+            document.getElementById('mNom').textContent = e.nom;
+            document.getElementById('mPrenom').textContent = e.prenom;
+            document.getElementById('mFiliere').textContent = e.filiere;
+            document.getElementById('mAnnee').textContent = e.annee;
+            document.getElementById('mNote').textContent = (e.note !== undefined && e.note !== null) ? e.note + '/20' : 'Non renseignée';
+            document.getElementById('mId').textContent = 'ID #' + e.id;
+            document.getElementById('modalDossier').classList.add('show');
+        }
+
+        function fermerModal() {
+            document.getElementById('modalDossier').classList.remove('show');
+        }
+        document.getElementById('modalDossier').addEventListener('click', function(e) {
+            if (e.target === this) fermerModal();
+        });
+
+        // ===== ENTRÉE CLAVIER =====
+        document.getElementById('addForm').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                ajouterEtudiant();
+            }
+        });
+
+        // ===== INIT =====
+        afficherTableau();
+        console.log('📚 Gestion chargée, étudiants :', etudiants);
+    </script>
+
+</body>
+</html>
